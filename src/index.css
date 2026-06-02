@@ -1,0 +1,2209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Accent color, driven as "R G B" triples so Tailwind's `<alpha-value>`
+     opacity modifiers (bg-amber/20, text-amber/60, etc) keep working.
+     Default theme = classic amber. `.theme-*` overrides below swap these. */
+  --accent-rgb: 212 168 83;
+  --accent-light-rgb: 230 196 120;
+  --accent-dark-rgb: 184 144 61;
+  --amber: rgb(var(--accent-rgb));
+  --amber-glow: rgb(var(--accent-rgb) / 0.15);
+}
+
+/* ─── Theme palettes ─── */
+.theme-ocean {
+  --accent-rgb: 86 170 255;
+  --accent-light-rgb: 140 200 255;
+  --accent-dark-rgb: 44 130 220;
+}
+.theme-forest {
+  --accent-rgb: 112 200 120;
+  --accent-light-rgb: 160 224 168;
+  --accent-dark-rgb: 70 160 88;
+}
+.theme-sunset {
+  --accent-rgb: 255 138 92;
+  --accent-light-rgb: 255 180 140;
+  --accent-dark-rgb: 220 100 60;
+}
+.theme-rose {
+  --accent-rgb: 240 120 168;
+  --accent-light-rgb: 255 170 200;
+  --accent-dark-rgb: 210 80 138;
+}
+.theme-violet {
+  --accent-rgb: 170 120 250;
+  --accent-light-rgb: 200 170 255;
+  --accent-dark-rgb: 128 88 210;
+}
+
+/* Font-size scale — html font-size drives rem-based tailwind sizes */
+html { font-size: 17px; }
+html[data-font-size="regular"] { font-size: 16px; }
+html[data-font-size="large"] { font-size: 18px; }
+html[data-font-size="xlarge"] { font-size: 20px; }
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Kill the 300ms iOS tap delay + make every interactive element instantly
+   responsive. Buttons/links/inputs get `touch-action: manipulation` so the
+   browser skips double-tap zoom detection — taps fire immediately. */
+button, a, [role="button"], input, select, textarea, label {
+  touch-action: manipulation;
+}
+
+/* Snappier default transition durations. Tailwind's `transition-all` defaults
+   to 150ms which feels sluggish on mobile; we clamp to 80ms so pressed states
+   still animate but the app feels instant. */
+button.transition-all,
+button.transition,
+button.transition-colors,
+button.transition-transform,
+a.transition-all,
+a.transition-colors {
+  transition-duration: 80ms !important;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  /* Base fallback while <AppBackground /> mounts. The biome canvas paints
+     over this at z:-1 once React hydrates — body color only shows during
+     the first paint and as the absolute floor under the biome layers. */
+  background-color: #0a0a18;
+  color: #e5e5e5;
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   LIGHT MODE
+   .app-light is applied to BOTH the root <div> (App.jsx) AND
+   <html> (via useEffect) so React portals like FloatingTimer
+   — which render directly into <body> outside the root div —
+   are also covered by the descendant selectors below.
+   ───────────────────────────────────────────────────────────── */
+html.app-light,
+.app-light {
+  color-scheme: light;
+}
+html.app-light body,
+body:has(.app-light) {
+  background-color: #f5f3ee;
+  color: #1a1a1a;
+}
+
+/* Backgrounds */
+/* Root div has both classes on the same element — needs same-element selector */
+.app-light.bg-charcoal-900,
+html.app-light .bg-charcoal-900,
+.app-light .bg-charcoal-900 { background-color: #f5f3ee !important; }
+
+html.app-light .bg-charcoal-900\/95,
+.app-light .bg-charcoal-900\/95 { background-color: rgba(245, 243, 238, 0.97) !important; }
+
+html.app-light .bg-charcoal-800,
+.app-light .bg-charcoal-800 { background-color: #ffffff !important; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+
+html.app-light .bg-charcoal-700,
+.app-light .bg-charcoal-700 { background-color: #eae6da !important; }
+
+html.app-light .bg-charcoal-600,
+.app-light .bg-charcoal-600 { background-color: #d9d2c0 !important; }
+
+html.app-light .bg-charcoal-500,
+.app-light .bg-charcoal-500 { background-color: #c4bca4 !important; }
+
+html.app-light .bg-charcoal-800\/95,
+.app-light .bg-charcoal-800\/95 { background-color: rgba(255, 255, 255, 0.97) !important; }
+
+html.app-light .bg-charcoal-800\/50,
+.app-light .bg-charcoal-800\/50 { background-color: rgba(255, 255, 255, 0.65) !important; }
+
+html.app-light .bg-charcoal-800\/60,
+.app-light .bg-charcoal-800\/60 { background-color: rgba(255, 255, 255, 0.7) !important; }
+
+html.app-light .bg-charcoal-800\/70,
+.app-light .bg-charcoal-800\/70 { background-color: rgba(255, 255, 255, 0.75) !important; }
+
+html.app-light .bg-charcoal-800\/40,
+.app-light .bg-charcoal-800\/40 { background-color: rgba(255, 255, 255, 0.5) !important; }
+
+html.app-light .bg-charcoal-700\/50,
+.app-light .bg-charcoal-700\/50 { background-color: rgba(234, 230, 218, 0.6) !important; }
+
+html.app-light .bg-charcoal-700\/60,
+.app-light .bg-charcoal-700\/60 { background-color: rgba(234, 230, 218, 0.7) !important; }
+
+html.app-light .bg-charcoal-700\/40,
+.app-light .bg-charcoal-700\/40 { background-color: rgba(234, 230, 218, 0.5) !important; }
+
+html.app-light .bg-charcoal-700\/70,
+.app-light .bg-charcoal-700\/70 { background-color: rgba(234, 230, 218, 0.75) !important; }
+
+/* Text — strong contrast in light mode */
+html.app-light .text-gray-100, .app-light .text-gray-100 { color: #0a0a0a !important; }
+html.app-light .text-gray-200, .app-light .text-gray-200 { color: #1a1a1a !important; }
+html.app-light .text-gray-300, .app-light .text-gray-300 { color: #2a2a2a !important; }
+html.app-light .text-gray-400, .app-light .text-gray-400 { color: #444444 !important; }
+html.app-light .text-gray-500, .app-light .text-gray-500 { color: #5a5a5a !important; }
+html.app-light .text-gray-600, .app-light .text-gray-600 { color: #727272 !important; }
+
+/* Borders — visible in light mode */
+html.app-light .border-charcoal-600, .app-light .border-charcoal-600 { border-color: #ccc5b0 !important; }
+html.app-light .border-charcoal-500, .app-light .border-charcoal-500 { border-color: #b5ac94 !important; }
+html.app-light .border-charcoal-600\/50, .app-light .border-charcoal-600\/50 { border-color: rgba(204, 197, 176, 0.6) !important; }
+html.app-light .border-white\/5, .app-light .border-white\/5 { border-color: rgba(0, 0, 0, 0.1) !important; }
+
+/* Inputs — darker backgrounds so they stand out from cards */
+html.app-light input[type="number"],
+html.app-light input[type="text"],
+html.app-light input[type="time"],
+html.app-light input[type="date"],
+html.app-light select,
+html.app-light textarea,
+.app-light input[type="number"],
+.app-light input[type="text"],
+.app-light input[type="time"],
+.app-light input[type="date"],
+.app-light select,
+.app-light textarea {
+  background-color: #eae6da !important;
+  color: #1a1a1a !important;
+  border-color: #ccc5b0 !important;
+}
+
+html.app-light .placeholder-gray-600::placeholder,
+.app-light .placeholder-gray-600::placeholder { color: #999 !important; }
+html.app-light .placeholder-gray-700::placeholder,
+.app-light .placeholder-gray-700::placeholder { color: #aaa !important; }
+
+/* Accent-tinted backgrounds */
+html.app-light .bg-amber\/20, .app-light .bg-amber\/20 { background-color: rgba(180, 140, 50, 0.15) !important; }
+html.app-light .bg-amber\/10, .app-light .bg-amber\/10 { background-color: rgba(180, 140, 50, 0.1) !important; }
+html.app-light .bg-amber\/5,  .app-light .bg-amber\/5  { background-color: rgba(180, 140, 50, 0.06) !important; }
+html.app-light .bg-green-500\/10, .app-light .bg-green-500\/10 { background-color: rgba(34, 150, 50, 0.12) !important; }
+html.app-light .bg-green-500\/20, .app-light .bg-green-500\/20 { background-color: rgba(34, 150, 50, 0.18) !important; }
+html.app-light .bg-blue-500\/10,  .app-light .bg-blue-500\/10  { background-color: rgba(50, 120, 220, 0.12) !important; }
+html.app-light .bg-red-500\/10,   .app-light .bg-red-500\/10   { background-color: rgba(220, 50, 50, 0.1) !important; }
+html.app-light .bg-purple-500\/10,.app-light .bg-purple-500\/10 { background-color: rgba(140, 60, 220, 0.12) !important; }
+
+/* Shadows */
+html.app-light .shadow-lg, .app-light .shadow-lg { box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important; }
+html.app-light .shadow-2xl, .app-light .shadow-2xl { box-shadow: 0 8px 24px rgba(0,0,0,0.12) !important; }
+
+/* Range track */
+html.app-light input[type="range"]::-webkit-slider-runnable-track,
+.app-light input[type="range"]::-webkit-slider-runnable-track { background: #ccc5b0; }
+html.app-light input[type="range"]::-moz-range-track,
+.app-light input[type="range"]::-moz-range-track { background: #ccc5b0; }
+
+/* SVG circle tracks */
+html.app-light circle[stroke="#2e2e2e"],
+.app-light circle[stroke="#2e2e2e"] { stroke: #d9d2c0 !important; }
+
+/* Reduce the noise overlay opacity in light mode */
+html.app-light body::before,
+.app-light body::before,
+body:has(.app-light)::before { opacity: 0.01; }
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Fraunces', serif;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #2e2e2e;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgb(var(--accent-rgb));
+  margin-top: -8px;
+  box-shadow: 0 0 10px rgb(var(--accent-rgb) / 0.3);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #2e2e2e;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgb(var(--accent-rgb));
+  border: none;
+  box-shadow: 0 0 10px rgb(var(--accent-rgb) / 0.3);
+}
+
+.view-enter {
+  animation: fadeSlideIn 0.12s ease-out;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes checkPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ringPulse {
+  0%, 100% { filter: drop-shadow(0 0 8px rgb(var(--accent-rgb) / 0.3)); }
+  50% { filter: drop-shadow(0 0 20px rgb(var(--accent-rgb) / 0.6)); }
+}
+
+@keyframes celebrationBurst {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.check-pop {
+  animation: checkPop 0.3s ease-out;
+}
+
+.ring-pulse {
+  animation: ringPulse 2s ease-in-out infinite;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  /* additive — for sticky headers that want both regular vertical breathing
+     room AND the iOS safe-area inset to stack on top */
+  .pt-safe-plus-2 {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   CELEBRATION — confetti + flyby + tree grow
+   ───────────────────────────────────────────────────────────── */
+@keyframes confettiFall {
+  0%   { transform: translate3d(var(--cx, 0), -20px, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(calc(var(--cx, 0) + var(--cdx, 0)), 110vh, 0) rotate(var(--crot, 720deg)); opacity: 0.8; }
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  will-change: transform, opacity;
+  animation: confettiFall var(--cdur, 2.4s) cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes flybyAcross {
+  0%   { transform: translate3d(-120vw, 0, 0) rotate(-8deg); }
+  50%  { transform: translate3d(0vw, -20px, 0) rotate(6deg); }
+  100% { transform: translate3d(120vw, 0, 0) rotate(-4deg); }
+}
+
+.flyby-gif {
+  position: fixed;
+  top: 30%;
+  left: 0;
+  width: 180px;
+  height: auto;
+  z-index: 10000;
+  pointer-events: none;
+  will-change: transform;
+  animation: flybyAcross 3.2s ease-in-out forwards;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes treeGrow {
+  0%   { transform: scaleY(0.5) translateY(8px); opacity: 0; }
+  60%  { transform: scaleY(1.05) translateY(0); opacity: 1; }
+  100% { transform: scaleY(1) translateY(0); opacity: 1; }
+}
+
+.tree-grow-in {
+  transform-origin: bottom center;
+  animation: treeGrow 700ms cubic-bezier(0.25, 1.2, 0.3, 1) both;
+}
+
+@keyframes swayLeaves {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50%      { transform: rotate(1.5deg); }
+}
+
+.tree-sway {
+  transform-origin: 50% 90%;
+  animation: swayLeaves 4s ease-in-out infinite;
+}
+
+/* ─── Pokémon Pet Animations ───
+   .pet-egg     — egg wobbles in place
+   .pet-walk    — wrapper: roams left↔right across the scene
+   .pet-bounce  — sprite inside walk wrapper: step-bounce while walking
+   .pet-full    — 100%: Mega Charizard hovers with glow pulse */
+
+/* Egg just wobbles gently in place */
+.pet-egg {
+  animation: eggWiggle 3.2s ease-in-out infinite;
+}
+
+@keyframes eggWiggle {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(2deg) translateY(-1px); }
+}
+
+/* Walk container — slides the character left to right and back.
+   translateX range keeps it within the scene bounds.
+   At 0% and 100% it's on the left, at 50% it's on the right.
+   scaleX(-1) flips the sprite to face the walking direction. */
+.pet-walk {
+  animation: petRoam 6s ease-in-out infinite;
+}
+
+@keyframes petRoam {
+  0%        { transform: translateX(0px)  scaleX(1); }
+  /* walk right */
+  24%       { transform: translateX(40px) scaleX(1); }
+  25%       { transform: translateX(40px) scaleX(1); }
+  /* pause, then flip to walk left */
+  26%       { transform: translateX(40px) scaleX(-1); }
+  49%       { transform: translateX(0px)  scaleX(-1); }
+  50%       { transform: translateX(0px)  scaleX(-1); }
+  /* flip back right */
+  51%       { transform: translateX(0px)  scaleX(1); }
+  /* walk right again */
+  74%       { transform: translateX(40px) scaleX(1); }
+  75%       { transform: translateX(40px) scaleX(1); }
+  /* flip and return */
+  76%       { transform: translateX(40px) scaleX(-1); }
+  99%       { transform: translateX(0px)  scaleX(-1); }
+  100%      { transform: translateX(0px)  scaleX(1); }
+}
+
+/* Step-bounce — plays faster so there's a bounce per "step" while walking */
+.pet-bounce {
+  animation: petStep 0.45s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes petStep {
+  0%, 100% { transform: translateY(0) scaleY(1) scaleX(1); }
+  30%      { transform: translateY(0) scaleY(0.95) scaleX(1.02); }
+  50%      { transform: translateY(-4px) scaleY(1.03) scaleX(0.98); }
+  70%      { transform: translateY(-2px) scaleY(1.01) scaleX(0.99); }
+}
+
+/* Mega Charizard X at 100% — hovers + blue flame pulse */
+.pet-full-walk {
+  animation: petHover 4s ease-in-out infinite;
+}
+
+@keyframes petHover {
+  0%        { transform: translateX(0px)  translateY(0px)  scaleX(1); }
+  12%       { transform: translateX(20px) translateY(-6px) scaleX(1); }
+  25%       { transform: translateX(40px) translateY(-2px) scaleX(1); }
+  26%       { transform: translateX(40px) translateY(-2px) scaleX(-1); }
+  50%       { transform: translateX(0px)  translateY(-6px) scaleX(-1); }
+  51%       { transform: translateX(0px)  translateY(-6px) scaleX(1); }
+  75%       { transform: translateX(40px) translateY(-2px) scaleX(1); }
+  76%       { transform: translateX(40px) translateY(-2px) scaleX(-1); }
+  100%      { transform: translateX(0px)  translateY(0px)  scaleX(1); }
+}
+
+.pet-full-glow {
+  animation: petGlow 2s ease-in-out infinite;
+}
+
+@keyframes petGlow {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(66, 165, 245, 0.4)) drop-shadow(0 2px 4px rgba(0,0,0,0.25)); }
+  50%      { filter: drop-shadow(0 0 14px rgba(66, 165, 245, 0.7)) drop-shadow(0 0 24px rgba(30, 136, 229, 0.3)) drop-shadow(0 2px 4px rgba(0,0,0,0.25)); }
+}
+
+/* ─── Evolution celebration effects ─── */
+
+/* White flash overlay */
+.evo-flash {
+  background: white;
+  animation: evoFlashAnim 0.6s ease-out forwards;
+}
+@keyframes evoFlashAnim {
+  0%   { opacity: 0; }
+  15%  { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+/* Sparkle particles */
+.evo-sparkle {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 6px 2px rgba(251, 191, 36, 0.6);
+  animation: evoSparkleAnim 1.4s ease-out forwards;
+}
+@keyframes evoSparkleAnim {
+  0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+  50%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--sparkle-dx), var(--sparkle-dy)) scale(0); }
+}
+
+/* Character pop-in after evolution */
+.evo-pop {
+  animation: evoPopAnim 0.6s ease-out;
+}
+@keyframes evoPopAnim {
+  0%   { transform: translateX(-50%) scale(0.3); opacity: 0.2; }
+  50%  { transform: translateX(-50%) scale(1.15); opacity: 1; }
+  100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* Evolution banner slide-in */
+.evo-banner-in {
+  animation: evoBannerAnim 3s ease-out forwards;
+}
+@keyframes evoBannerAnim {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(-12px) scale(0.9); }
+  10%  { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  75%  { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-8px) scale(0.95); }
+}
+
+/* Fixed evolution toast (visible when scrolled past scene) */
+.evo-toast-fixed {
+  animation: evoToastAnim 3.5s ease-out forwards;
+}
+@keyframes evoToastAnim {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(-20px) scale(0.9); }
+  8%   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  80%  { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-12px) scale(0.95); }
+}
+
+/* ─── Pet tap interaction animations ─── */
+/* Each starter has its own personality via unique animation combos */
+
+/* Jump — bouncy hop with squash & stretch */
+.pet-tap-jump {
+  animation: petTapJump 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: center bottom;
+}
+@keyframes petTapJump {
+  0%   { transform: translateX(-50%) translateY(0) scaleY(1) scaleX(1); }
+  12%  { transform: translateX(-50%) translateY(2px) scaleY(0.8) scaleX(1.15); }
+  35%  { transform: translateX(-50%) translateY(-30px) scaleY(1.12) scaleX(0.92); }
+  55%  { transform: translateX(-50%) translateY(-5px) scaleY(0.95) scaleX(1.03); }
+  70%  { transform: translateX(-50%) translateY(-12px) scaleY(1.05); }
+  85%  { transform: translateX(-50%) translateY(-1px) scaleY(0.97); }
+  100% { transform: translateX(-50%) translateY(0) scaleY(1) scaleX(1); }
+}
+
+/* Spin — full 360 with scale pulse */
+.pet-tap-spin {
+  animation: petTapSpin 0.7s ease-in-out;
+}
+@keyframes petTapSpin {
+  0%   { transform: translateX(-50%) rotate(0deg) scale(1); }
+  50%  { transform: translateX(-50%) rotate(180deg) scale(1.15); }
+  100% { transform: translateX(-50%) rotate(360deg) scale(1); }
+}
+
+/* Wiggle — playful side-to-side */
+.pet-tap-wiggle {
+  animation: petTapWiggle 0.65s ease-in-out;
+}
+@keyframes petTapWiggle {
+  0%   { transform: translateX(-50%) rotate(0deg); }
+  12%  { transform: translateX(-50%) rotate(-14deg); }
+  28%  { transform: translateX(-50%) rotate(12deg); }
+  42%  { transform: translateX(-50%) rotate(-10deg); }
+  56%  { transform: translateX(-50%) rotate(7deg); }
+  72%  { transform: translateX(-50%) rotate(-4deg); }
+  100% { transform: translateX(-50%) rotate(0deg); }
+}
+
+/* Bounce — happy double bounce */
+.pet-tap-bounce {
+  animation: petTapBounce 0.75s ease-out;
+  transform-origin: center bottom;
+}
+@keyframes petTapBounce {
+  0%   { transform: translateX(-50%) translateY(0); }
+  18%  { transform: translateX(-50%) translateY(-22px); }
+  32%  { transform: translateX(-50%) translateY(0) scaleY(0.9); }
+  48%  { transform: translateX(-50%) translateY(-12px); }
+  62%  { transform: translateX(-50%) translateY(0) scaleY(0.95); }
+  76%  { transform: translateX(-50%) translateY(-4px); }
+  100% { transform: translateX(-50%) translateY(0); }
+}
+
+/* Nod — squish acknowledgment */
+.pet-tap-nod {
+  animation: petTapNod 0.5s ease-in-out;
+  transform-origin: center bottom;
+}
+@keyframes petTapNod {
+  0%   { transform: translateX(-50%) scaleY(1); }
+  25%  { transform: translateX(-50%) scaleY(0.85) scaleX(1.08); }
+  50%  { transform: translateX(-50%) scaleY(1.1) scaleX(0.95); }
+  75%  { transform: translateX(-50%) scaleY(0.93) scaleX(1.03); }
+  100% { transform: translateX(-50%) scaleY(1); }
+}
+
+/* Excited — jitter + scale pulse */
+.pet-tap-excited {
+  animation: petTapExcited 0.7s ease-out;
+}
+@keyframes petTapExcited {
+  0%   { transform: translateX(-50%) scale(1) translateY(0); }
+  8%   { transform: translateX(-52%) scale(1.12) translateY(-4px); }
+  16%  { transform: translateX(-48%) scale(1.08) translateY(-8px); }
+  24%  { transform: translateX(-51%) scale(1.18) translateY(-12px); }
+  35%  { transform: translateX(-49%) scale(1.12) translateY(-8px); }
+  50%  { transform: translateX(-50%) scale(1.06) translateY(-3px); }
+  100% { transform: translateX(-50%) scale(1) translateY(0); }
+}
+
+/* Tailwag — Charmander's happy tail wag (sway hips) */
+.pet-tap-tailwag {
+  animation: petTapTailwag 0.7s ease-in-out;
+  transform-origin: center bottom;
+}
+@keyframes petTapTailwag {
+  0%   { transform: translateX(-50%) skewX(0deg); }
+  15%  { transform: translateX(-50%) skewX(6deg) translateX(3px); }
+  30%  { transform: translateX(-50%) skewX(-5deg) translateX(-3px); }
+  45%  { transform: translateX(-50%) skewX(4deg) translateX(2px); }
+  60%  { transform: translateX(-50%) skewX(-3deg) translateX(-2px); }
+  80%  { transform: translateX(-50%) skewX(1deg); }
+  100% { transform: translateX(-50%) skewX(0deg); }
+}
+
+/* Roar — scale up + shake (fire/dragon types) */
+.pet-tap-roar {
+  animation: petTapRoar 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform-origin: center bottom;
+}
+@keyframes petTapRoar {
+  0%   { transform: translateX(-50%) scale(1); }
+  10%  { transform: translateX(-50%) scale(1.2) translateY(-5px); }
+  20%  { transform: translateX(-51%) scale(1.22) translateY(-6px); }
+  30%  { transform: translateX(-49%) scale(1.2) translateY(-5px); }
+  40%  { transform: translateX(-50.5%) scale(1.18) translateY(-4px); }
+  50%  { transform: translateX(-49.5%) scale(1.15) translateY(-3px); }
+  70%  { transform: translateX(-50%) scale(1.05) translateY(-1px); }
+  100% { transform: translateX(-50%) scale(1) translateY(0); }
+}
+
+/* Strut — confident walk in place */
+.pet-tap-strut {
+  animation: petTapStrut 0.8s ease-in-out;
+  transform-origin: center bottom;
+}
+@keyframes petTapStrut {
+  0%   { transform: translateX(-50%) translateX(0) scaleY(1); }
+  15%  { transform: translateX(-50%) translateX(-8px) scaleY(0.95); }
+  30%  { transform: translateX(-50%) translateX(-8px) scaleY(1.05); }
+  50%  { transform: translateX(-50%) translateX(8px) scaleY(0.95); }
+  65%  { transform: translateX(-50%) translateX(8px) scaleY(1.05); }
+  80%  { transform: translateX(-50%) translateX(0) scaleY(0.97); }
+  100% { transform: translateX(-50%) translateX(0) scaleY(1); }
+}
+
+/* Nuzzle — lean forward affectionately */
+.pet-tap-nuzzle {
+  animation: petTapNuzzle 0.8s ease-in-out;
+  transform-origin: center bottom;
+}
+@keyframes petTapNuzzle {
+  0%   { transform: translateX(-50%) rotate(0deg) scale(1); }
+  20%  { transform: translateX(-50%) rotate(-8deg) scale(1.05) translateY(-3px); }
+  40%  { transform: translateX(-50%) rotate(5deg) scale(1.08) translateY(-5px); }
+  60%  { transform: translateX(-50%) rotate(-3deg) scale(1.05) translateY(-3px); }
+  80%  { transform: translateX(-50%) rotate(1deg) scale(1.02); }
+  100% { transform: translateX(-50%) rotate(0deg) scale(1); }
+}
+
+/* Stomp — angry ground pound */
+.pet-tap-stomp {
+  animation: petTapStomp 0.6s ease-out;
+  transform-origin: center bottom;
+}
+@keyframes petTapStomp {
+  0%   { transform: translateX(-50%) translateY(0) scaleY(1); }
+  15%  { transform: translateX(-50%) translateY(-15px) scaleY(1.1); }
+  30%  { transform: translateX(-50%) translateY(3px) scaleY(0.8) scaleX(1.2); }
+  45%  { transform: translateX(-50%) translateY(0) scaleY(1.05) scaleX(0.95); }
+  60%  { transform: translateX(-50%) translateY(2px) scaleY(0.9) scaleX(1.08); }
+  80%  { transform: translateX(-50%) translateY(0) scaleY(1.02); }
+  100% { transform: translateX(-50%) translateY(0) scaleY(1); }
+}
+
+/* Yawn — sleepy stretch */
+.pet-tap-yawn {
+  animation: petTapYawn 1s ease-in-out;
+  transform-origin: center bottom;
+}
+@keyframes petTapYawn {
+  0%   { transform: translateX(-50%) scale(1); }
+  20%  { transform: translateX(-50%) scale(1.06) scaleY(1.1); }
+  40%  { transform: translateX(-50%) scale(1.08) scaleY(1.12); }
+  60%  { transform: translateX(-50%) scale(1.04) scaleY(1.06); }
+  80%  { transform: translateX(-50%) scale(0.98) scaleY(0.95); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+/* Headtilt — curious tilt */
+.pet-tap-headtilt {
+  animation: petTapHeadtilt 0.7s ease-in-out;
+}
+@keyframes petTapHeadtilt {
+  0%   { transform: translateX(-50%) rotate(0deg); }
+  30%  { transform: translateX(-50%) rotate(-18deg) translateY(-3px); }
+  50%  { transform: translateX(-50%) rotate(-15deg) translateY(-2px); }
+  80%  { transform: translateX(-50%) rotate(-2deg); }
+  100% { transform: translateX(-50%) rotate(0deg); }
+}
+
+/* Stretch — Bulbasaur sunbathing stretch */
+.pet-tap-stretch {
+  animation: petTapStretch 0.9s ease-in-out;
+  transform-origin: center bottom;
+}
+@keyframes petTapStretch {
+  0%   { transform: translateX(-50%) scaleX(1) scaleY(1); }
+  25%  { transform: translateX(-50%) scaleX(1.15) scaleY(0.88); }
+  50%  { transform: translateX(-50%) scaleX(0.92) scaleY(1.12); }
+  75%  { transform: translateX(-50%) scaleX(1.05) scaleY(0.96); }
+  100% { transform: translateX(-50%) scaleX(1) scaleY(1); }
+}
+
+/* Shake — body shake (like shaking off water) */
+.pet-tap-shake {
+  animation: petTapShake 0.5s ease-in-out;
+}
+@keyframes petTapShake {
+  0%   { transform: translateX(-50%) translateX(0) rotate(0); }
+  10%  { transform: translateX(-50%) translateX(-4px) rotate(-3deg); }
+  20%  { transform: translateX(-50%) translateX(4px) rotate(3deg); }
+  30%  { transform: translateX(-50%) translateX(-3px) rotate(-2deg); }
+  40%  { transform: translateX(-50%) translateX(3px) rotate(2deg); }
+  50%  { transform: translateX(-50%) translateX(-2px) rotate(-1deg); }
+  60%  { transform: translateX(-50%) translateX(2px) rotate(1deg); }
+  80%  { transform: translateX(-50%) translateX(0) rotate(0); }
+  100% { transform: translateX(-50%) translateX(0) rotate(0); }
+}
+
+/* Sleepy — slow droopy nod */
+.pet-tap-sleepy {
+  animation: petTapSleepy 1.2s ease-in-out;
+  transform-origin: center bottom;
+}
+@keyframes petTapSleepy {
+  0%   { transform: translateX(-50%) rotate(0deg); }
+  30%  { transform: translateX(-50%) rotate(5deg) translateY(3px); }
+  50%  { transform: translateX(-50%) rotate(8deg) translateY(5px); }
+  70%  { transform: translateX(-50%) rotate(3deg) translateY(2px); }
+  85%  { transform: translateX(-50%) rotate(-2deg) translateY(-3px); }
+  100% { transform: translateX(-50%) rotate(0deg) translateY(0); }
+}
+
+/* Hop — small quick hops (lighter than jump) */
+.pet-tap-hop {
+  animation: petTapHop 0.6s ease-out;
+  transform-origin: center bottom;
+}
+@keyframes petTapHop {
+  0%   { transform: translateX(-50%) translateY(0); }
+  15%  { transform: translateX(-48%) translateY(-10px); }
+  30%  { transform: translateX(-48%) translateY(0); }
+  45%  { transform: translateX(-52%) translateY(-8px); }
+  60%  { transform: translateX(-52%) translateY(0); }
+  75%  { transform: translateX(-50%) translateY(-5px); }
+  100% { transform: translateX(-50%) translateY(0); }
+}
+
+/* Dance — Squirtle's smooth groove */
+.pet-tap-dance {
+  animation: petTapDance 0.9s ease-in-out;
+  transform-origin: center bottom;
+}
+@keyframes petTapDance {
+  0%   { transform: translateX(-50%) translateX(0) scaleY(1); }
+  12%  { transform: translateX(-50%) translateX(-6px) scaleY(0.93) rotate(-5deg); }
+  25%  { transform: translateX(-50%) translateX(-6px) scaleY(1.05) rotate(-5deg); }
+  37%  { transform: translateX(-50%) translateX(6px) scaleY(0.93) rotate(5deg); }
+  50%  { transform: translateX(-50%) translateX(6px) scaleY(1.05) rotate(5deg); }
+  62%  { transform: translateX(-50%) translateX(-4px) scaleY(0.95) rotate(-3deg); }
+  75%  { transform: translateX(-50%) translateX(4px) scaleY(1.02) rotate(3deg); }
+  100% { transform: translateX(-50%) translateX(0) scaleY(1) rotate(0deg); }
+}
+
+/* Slide — cool slide to the side and back */
+.pet-tap-slide {
+  animation: petTapSlide 0.7s ease-in-out;
+}
+@keyframes petTapSlide {
+  0%   { transform: translateX(-50%) translateX(0) scaleX(1); }
+  25%  { transform: translateX(-50%) translateX(20px) scaleX(0.9) skewX(-5deg); }
+  50%  { transform: translateX(-50%) translateX(20px) scaleX(1); }
+  75%  { transform: translateX(-50%) translateX(-5px) scaleX(1.03); }
+  100% { transform: translateX(-50%) translateX(0) scaleX(1); }
+}
+
+/* Flex — show off muscles */
+.pet-tap-flex {
+  animation: petTapFlex 0.8s ease-in-out;
+  transform-origin: center bottom;
+}
+@keyframes petTapFlex {
+  0%   { transform: translateX(-50%) scale(1); }
+  20%  { transform: translateX(-50%) scale(1.15) scaleY(0.95) translateY(-3px); }
+  40%  { transform: translateX(-50%) scale(1.2) scaleY(0.9) translateY(-2px); }
+  55%  { transform: translateX(-50%) scale(1.18) scaleY(0.92); }
+  70%  { transform: translateX(-50%) scale(1.08) scaleY(0.97); }
+  100% { transform: translateX(-50%) scale(1) scaleY(1); }
+}
+
+/* Hover — float up and down (Rayquaza) */
+.pet-tap-hover {
+  animation: petTapHover 0.9s ease-in-out;
+}
+@keyframes petTapHover {
+  0%   { transform: translateX(-50%) translateY(0) scale(1); }
+  25%  { transform: translateX(-50%) translateY(-18px) scale(1.05); }
+  50%  { transform: translateX(-50%) translateY(-22px) scale(1.08); }
+  70%  { transform: translateX(-50%) translateY(-10px) scale(1.03); }
+  100% { transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+/* Chomp — Gible's signature bite */
+.pet-tap-chomp {
+  animation: petTapChomp 0.6s ease-out;
+  transform-origin: center bottom;
+}
+@keyframes petTapChomp {
+  0%   { transform: translateX(-50%) scaleY(1) scaleX(1); }
+  15%  { transform: translateX(-50%) scaleY(1.15) scaleX(0.9) translateY(-5px); }
+  30%  { transform: translateX(-50%) scaleY(0.75) scaleX(1.2) translateY(3px); }
+  45%  { transform: translateX(-50%) scaleY(1.1) scaleX(0.93); }
+  60%  { transform: translateX(-50%) scaleY(0.85) scaleX(1.1) translateY(2px); }
+  80%  { transform: translateX(-50%) scaleY(1.03) scaleX(0.98); }
+  100% { transform: translateX(-50%) scaleY(1) scaleX(1); }
+}
+
+/* Vanish — Froakie's ninja disappear/reappear */
+.pet-tap-vanish {
+  animation: petTapVanish 0.8s ease-in-out;
+}
+@keyframes petTapVanish {
+  0%   { transform: translateX(-50%) scale(1); opacity: 1; }
+  20%  { transform: translateX(-50%) scale(0.8); opacity: 0.3; }
+  35%  { transform: translateX(-40%) scale(0); opacity: 0; }
+  36%  { transform: translateX(-60%) scale(0); opacity: 0; }
+  50%  { transform: translateX(-50%) scale(1.15); opacity: 0.8; }
+  65%  { transform: translateX(-50%) scale(1.05); opacity: 1; }
+  100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* ─── Egg animations ─── */
+
+.pet-egg-shake {
+  animation: petEggShake 0.5s ease-in-out;
+}
+@keyframes petEggShake {
+  0%   { transform: translateX(-50%) rotate(0deg); }
+  20%  { transform: translateX(-50%) rotate(-15deg); }
+  40%  { transform: translateX(-50%) rotate(12deg); }
+  60%  { transform: translateX(-50%) rotate(-8deg); }
+  80%  { transform: translateX(-50%) rotate(4deg); }
+  100% { transform: translateX(-50%) rotate(0deg); }
+}
+
+.pet-egg-wobble {
+  animation: petEggWobble 0.7s ease-in-out;
+  transform-origin: center bottom;
+}
+@keyframes petEggWobble {
+  0%   { transform: translateX(-50%) rotate(0) translateX(0); }
+  15%  { transform: translateX(-50%) rotate(-8deg) translateX(-4px); }
+  30%  { transform: translateX(-50%) rotate(6deg) translateX(3px); }
+  45%  { transform: translateX(-50%) rotate(-5deg) translateX(-3px); }
+  60%  { transform: translateX(-50%) rotate(4deg) translateX(2px); }
+  80%  { transform: translateX(-50%) rotate(-1deg); }
+  100% { transform: translateX(-50%) rotate(0); }
+}
+
+.pet-egg-crack {
+  animation: petEggCrack 0.6s ease-out;
+  transform-origin: center bottom;
+}
+@keyframes petEggCrack {
+  0%   { transform: translateX(-50%) scale(1); }
+  15%  { transform: translateX(-50%) scale(1.08) translateY(-2px); }
+  30%  { transform: translateX(-50%) scale(0.95) translateY(1px); }
+  45%  { transform: translateX(-50%) scale(1.12) translateY(-4px); }
+  60%  { transform: translateX(-50%) scale(0.92) translateY(2px); }
+  75%  { transform: translateX(-50%) scale(1.05); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+.pet-egg-rock {
+  animation: petEggRock 0.8s ease-in-out;
+  transform-origin: center bottom;
+}
+@keyframes petEggRock {
+  0%   { transform: translateX(-50%) translateX(0); }
+  20%  { transform: translateX(-50%) translateX(-6px) rotate(-3deg); }
+  40%  { transform: translateX(-50%) translateX(6px) rotate(3deg); }
+  60%  { transform: translateX(-50%) translateX(-4px) rotate(-2deg); }
+  80%  { transform: translateX(-50%) translateX(2px) rotate(1deg); }
+  100% { transform: translateX(-50%) translateX(0) rotate(0); }
+}
+
+/* ─── Speech bubble (iMessage-style smooth scale-from-tail) ─── */
+.pet-speech-bubble {
+  /* Scale from bottom-center so the bubble grows out of its tail, the way
+     iMessage bubbles do, instead of zooming from the middle. */
+  transform-origin: 50% 100%;
+  transform: translateX(-50%);
+  will-change: transform, opacity;
+  animation: speechBubbleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+             speechBubbleOut 0.32s cubic-bezier(0.4, 0, 1, 1) 2.85s forwards;
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,0.25));
+}
+.pet-speech-inner {
+  background: rgba(255, 255, 255, 0.96);
+  color: #1a1a2e;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  padding: 5px 10px;
+  border-radius: 12px;
+  white-space: normal;
+  max-width: 200px;
+  min-width: 60px;
+  width: max-content;
+  text-align: center;
+  position: relative;
+  /* GPU compositing — keeps the corners crisp during scale instead of
+     stepping pixel-by-pixel. */
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+/* Speech bubble tail */
+.pet-speech-inner::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid rgba(255, 255, 255, 0.96);
+}
+/* Single-curve scale + opacity ramp. The ease-out-quint curve
+   (0.22, 1, 0.36, 1) lands smoothly without any visible overshoot — same
+   feel as iMessage's "in" animation. */
+@keyframes speechBubbleIn {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(4px) scale(0.6); }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+@keyframes speechBubbleOut {
+  0%   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-6px) scale(0.92); }
+}
+
+/* ─── Bubble emoji pop (smooth float, single curve) ─── */
+.pet-bubble-emoji {
+  transform-origin: 50% 100%;
+  transform: translateX(-50%);
+  will-change: transform, opacity;
+  animation: petBubbleEmoji 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+/* Was 8 keyframes with stepped opacity flips → reads as choppy. Now: one
+   smooth scale-up + one smooth float-up + a clean fade at the end. */
+@keyframes petBubbleEmoji {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.5); }
+  18%  { opacity: 1; transform: translateX(-50%) translateY(-8px) scale(1.15); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-58px) scale(0.95); }
+}
+
+/* Legacy aliases */
+.tree-dino-static { animation: eggWiggle 3.2s ease-in-out infinite; }
+.tree-dino-bounce { animation: petStep 0.45s ease-in-out infinite; transform-origin: center bottom; }
+
+/* ─── Drag, anger, flip, dizzy ─── */
+/* While being dragged, the pet feels "lifted" — soft drop shadow grows
+   underneath and the sprite scales up slightly for tactile feedback. */
+.pet-being-dragged {
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
+  cursor: grabbing !important;
+  z-index: 25;
+}
+.pet-being-dragged .pet-anim-inner {
+  transform: scale(1.06);
+}
+/* Inner-wrapper animations — these run on a child of the positioning button
+   so they don't fight with the button's drop-offset positioning. */
+.pet-anim-inner {
+  display: inline-block;
+  transform-origin: center bottom;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Flip — quick backflip when the user fling-releases upward. */
+@keyframes petFlipInner {
+  0%   { transform: translateY(0) rotate(0deg); }
+  20%  { transform: translateY(-18px) rotate(72deg); }
+  50%  { transform: translateY(-26px) rotate(180deg); }
+  80%  { transform: translateY(-12px) rotate(288deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+.pet-flip-inner {
+  animation: petFlipInner 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+/* Dizzy — wobble + spinning, slight droop. */
+@keyframes petDizzyInner {
+  0%   { transform: rotate(0deg); }
+  15%  { transform: rotate(-14deg); }
+  35%  { transform: rotate(12deg); }
+  55%  { transform: rotate(-10deg); }
+  75%  { transform: rotate(8deg); }
+  100% { transform: rotate(0deg); }
+}
+.pet-dizzy-inner {
+  animation: petDizzyInner 0.55s ease-in-out 3 both;
+}
+/* Fight-away — violent shake at the dropped position when the pet has had
+   enough of being held. Quick rage tremor + recoil hop, then settles. */
+@keyframes petFightAwayInner {
+  0%   { transform: translate(0, 0) rotate(0); }
+  10%  { transform: translate(-9px, -3px) rotate(-9deg); }
+  20%  { transform: translate(9px, -3px) rotate(9deg); }
+  30%  { transform: translate(-10px, -2px) rotate(-10deg); }
+  40%  { transform: translate(10px, -2px) rotate(10deg); }
+  55%  { transform: translate(0, -20px) rotate(-4deg); }
+  75%  { transform: translate(0, -6px) rotate(2deg); }
+  100% { transform: translate(0, 0) rotate(0); }
+}
+.pet-fight-away-inner {
+  animation: petFightAwayInner 0.95s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+/* Landing squish — quick scaleY/scaleX flip when the pet hits the ground
+   after falling. Reads as a satisfying "thud + recover" beat. */
+@keyframes petLandedSquish {
+  0%   { transform: scaleY(1) scaleX(1); }
+  18%  { transform: scaleY(0.78) scaleX(1.18); }
+  55%  { transform: scaleY(1.06) scaleX(0.95); }
+  100% { transform: scaleY(1) scaleX(1); }
+}
+.pet-landed-inner {
+  animation: petLandedSquish 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: center bottom;
+}
+
+/* Dizzy stars orbiting the pet's head — 3 stars at staggered delays. */
+@keyframes dizzyStarOrbit {
+  0%   { transform: rotate(0deg) translateX(22px) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: rotate(360deg) translateX(22px) rotate(-360deg); opacity: 0; }
+}
+.dizzy-star {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
+  line-height: 1;
+  pointer-events: none;
+  animation: dizzyStarOrbit 1.4s linear 1 both;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   DARK MODE — TEXT CONTRAST BOOST
+   Tailwind's default gray-400/500/600 are designed for white
+   backgrounds, making them near-invisible on our dark charcoal.
+   Bump brightness so every label, sublabel, and hint is legible
+   even at low display brightness.
+   .app-light overrides these with `!important` so they won't
+   bleed into light mode.
+   ───────────────────────────────────────────────────────────── */
+.text-gray-400 { color: #b0b0b0; }
+.text-gray-500 { color: #999999; }
+.text-gray-600 { color: #808080; }
+.placeholder-gray-600::placeholder { color: #808080; }
+.placeholder-gray-700::placeholder { color: #707070; }
+
+/* ─── Floating Timer Ring ─── */
+@keyframes timerRingPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0px transparent); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 12px rgba(74, 222, 128, 0.5)); }
+}
+
+.timer-ring-done {
+  animation: timerRingPulse 0.8s ease-out 3;
+}
+
+@keyframes timerDonePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+  50% { box-shadow: 0 0 16px 4px rgba(74, 222, 128, 0.3); }
+}
+
+.timer-ring-done-pulse {
+  animation: timerDonePulse 1.2s ease-in-out 3;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   ENVIRONMENT AMBIENT ANIMATIONS
+   All applied to SVG <g> or <circle> elements via className.
+   ───────────────────────────────────────────────────────────── */
+
+/* No-scrollbar utility */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Clouds drifting ── */
+.cloud-drift-a {
+  animation: cloudDriftA 22s ease-in-out infinite alternate;
+}
+.cloud-drift-b {
+  animation: cloudDriftB 30s ease-in-out infinite alternate;
+}
+.cloud-drift-c {
+  animation: cloudDriftC 17s ease-in-out infinite alternate;
+}
+@keyframes cloudDriftA {
+  from { transform: translateX(-22px); }
+  to   { transform: translateX(28px); }
+}
+@keyframes cloudDriftB {
+  from { transform: translateX(14px); }
+  to   { transform: translateX(-26px); }
+}
+@keyframes cloudDriftC {
+  from { transform: translateX(-10px); }
+  to   { transform: translateX(20px); }
+}
+
+/* ── Night-sky twinkling stars (3 phase variants so they don't pulse in unison) ── */
+.star-twinkle-0 {
+  animation: starTwinkle0 2.4s ease-in-out infinite alternate;
+  animation-delay: -0.6s;
+  transform-origin: center;
+}
+.star-twinkle-1 {
+  animation: starTwinkle1 3.1s ease-in-out infinite alternate;
+  animation-delay: -1.4s;
+  transform-origin: center;
+}
+.star-twinkle-2 {
+  animation: starTwinkle2 4.0s ease-in-out infinite alternate;
+  animation-delay: -2.2s;
+  transform-origin: center;
+}
+@keyframes starTwinkle0 {
+  from { opacity: 0.25; transform: scale(0.85); }
+  to   { opacity: 1;    transform: scale(1.1);  }
+}
+@keyframes starTwinkle1 {
+  from { opacity: 0.4;  transform: scale(0.9);  }
+  to   { opacity: 0.95; transform: scale(1.05); }
+}
+@keyframes starTwinkle2 {
+  from { opacity: 0.3;  transform: scale(1);    }
+  to   { opacity: 0.85; transform: scale(1.15); }
+}
+
+/* ── Beach waves bobbing ── */
+.wave-bob-a {
+  animation: waveBobA 3.6s ease-in-out infinite alternate;
+}
+.wave-bob-b {
+  animation: waveBobB 4.9s ease-in-out infinite alternate;
+}
+@keyframes waveBobA {
+  from { transform: translateX(-16px); opacity: 0.35; }
+  to   { transform: translateX(16px);  opacity: 0.5; }
+}
+@keyframes waveBobB {
+  from { transform: translateX(10px);  opacity: 0.25; }
+  to   { transform: translateX(-14px); opacity: 0.4; }
+}
+
+/* ── Seagull flying across scene ── */
+.seagull-fly {
+  animation: seagullFly 15s linear infinite;
+}
+@keyframes seagullFly {
+  0%   { transform: translateX(-60px) translateY(0); opacity: 0; }
+  4%   { opacity: 0.85; }
+  50%  { transform: translateX(210px) translateY(-8px); opacity: 0.85; }
+  96%  { opacity: 0.85; }
+  100% { transform: translateX(440px) translateY(4px); opacity: 0; }
+}
+
+/* ── Meadow: flower / grass sway ── */
+.flower-sway-a { transform-box: fill-box; transform-origin: center bottom; animation: flowerSwayA 2.8s ease-in-out infinite alternate; }
+.flower-sway-b { transform-box: fill-box; transform-origin: center bottom; animation: flowerSwayB 3.5s ease-in-out infinite alternate; }
+.flower-sway-c { transform-box: fill-box; transform-origin: center bottom; animation: flowerSwayC 2.2s ease-in-out infinite alternate; }
+.grass-sway-a  { transform-box: fill-box; transform-origin: center bottom; animation: flowerSwayA 3.1s ease-in-out infinite alternate; }
+.grass-sway-b  { transform-box: fill-box; transform-origin: center bottom; animation: flowerSwayB 2.6s ease-in-out infinite alternate; animation-delay: 0.4s; }
+@keyframes flowerSwayA { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@keyframes flowerSwayB { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes flowerSwayC { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+
+/* ── Butterfly fluttering across meadow ── */
+.butterfly-fly {
+  animation: butterflyFly 20s ease-in-out infinite;
+}
+@keyframes butterflyFly {
+  0%   { transform: translateX(-30px) translateY(0); opacity: 0; }
+  4%   { opacity: 0.85; }
+  30%  { transform: translateX(110px) translateY(-14px); opacity: 0.85; }
+  55%  { transform: translateX(240px) translateY(-6px); opacity: 0.85; }
+  80%  { transform: translateX(370px) translateY(-18px); opacity: 0.85; }
+  96%  { opacity: 0; }
+  100% { transform: translateX(440px) translateY(0); opacity: 0; }
+}
+/* Wing flutter */
+.wing-flutter {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: wingFlutter 0.25s ease-in-out infinite alternate;
+}
+@keyframes wingFlutter {
+  from { transform: scaleY(1); }
+  to   { transform: scaleY(0.3); }
+}
+
+/* ── Forest: firefly glow + float ── */
+.firefly-a { animation: fireflyGlow 2.8s ease-in-out infinite, fireflyFloatA 5.5s ease-in-out infinite alternate; }
+.firefly-b { animation: fireflyGlow 3.4s ease-in-out infinite 0.7s, fireflyFloatB 6.5s ease-in-out infinite alternate 1s; }
+.firefly-c { animation: fireflyGlow 2.2s ease-in-out infinite 1.4s, fireflyFloatC 4.8s ease-in-out infinite alternate 2s; }
+.firefly-d { animation: fireflyGlow 3.8s ease-in-out infinite 0.3s, fireflyFloatA 7s ease-in-out infinite alternate 0.5s; }
+@keyframes fireflyGlow {
+  0%, 100% { opacity: 0.1; }
+  50%       { opacity: 0.95; }
+}
+@keyframes fireflyFloatA {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(-14px, -18px); }
+}
+@keyframes fireflyFloatB {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(11px, -22px); }
+}
+@keyframes fireflyFloatC {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(-8px, -14px); }
+}
+
+/* ── Mountains: hawk soaring ── */
+.hawk-soar {
+  animation: hawkSoar 22s linear infinite;
+  animation-delay: 2s;
+}
+@keyframes hawkSoar {
+  0%   { transform: translateX(-70px) translateY(0) scaleX(-1); opacity: 0; }
+  5%   { opacity: 0.8; }
+  45%  { transform: translateX(200px) translateY(-12px) scaleX(-1); opacity: 0.8; }
+  90%  { opacity: 0.8; }
+  95%  { opacity: 0; }
+  100% { transform: translateX(450px) translateY(6px) scaleX(-1); opacity: 0; }
+}
+
+/* ── Volcano: lava pulse + ember fall ── */
+.lava-pulse {
+  animation: lavaPulse 2s ease-in-out infinite alternate;
+}
+@keyframes lavaPulse {
+  from { opacity: 0.55; filter: brightness(0.9); }
+  to   { opacity: 0.85; filter: brightness(1.2); }
+}
+.lava-flow {
+  animation: lavaFlicker 1.5s ease-in-out infinite alternate;
+}
+@keyframes lavaFlicker {
+  from { opacity: 0.7; stroke-width: 3px; }
+  to   { opacity: 1;   stroke-width: 4px; }
+}
+.ember-a { animation: emberFall 3s ease-in infinite; }
+.ember-b { animation: emberFall 4s ease-in infinite 0.8s; }
+.ember-c { animation: emberFall 3.5s ease-in infinite 1.6s; }
+.ember-d { animation: emberFall 2.8s ease-in infinite 2.2s; }
+@keyframes emberFall {
+  0%   { transform: translate(0, 0); opacity: 1; }
+  100% { transform: translate(var(--ex, 10px), 80px); opacity: 0; }
+}
+/* Smoke puffs */
+.smoke-puff {
+  animation: smokePuff 4s ease-out infinite;
+}
+.smoke-puff-b {
+  animation: smokePuff 5s ease-out infinite 1.5s;
+}
+@keyframes smokePuff {
+  0%   { transform: translateY(0) scale(0.5); opacity: 0.4; }
+  50%  { opacity: 0.2; }
+  100% { transform: translateY(-40px) scale(2.5); opacity: 0; }
+}
+
+/* ── Sky Islands: floating bob + waterfall ── */
+.island-float {
+  animation: islandFloat 6s ease-in-out infinite alternate;
+}
+.island-float-b {
+  animation: islandFloat 8s ease-in-out infinite alternate;
+  animation-delay: 1.5s;
+}
+.island-float-c {
+  animation: islandFloat 7s ease-in-out infinite alternate;
+  animation-delay: 3s;
+}
+@keyframes islandFloat {
+  from { transform: translateY(-4px); }
+  to   { transform: translateY(4px); }
+}
+.waterfall-flow {
+  animation: waterfallShimmer 1.8s ease-in-out infinite alternate;
+}
+@keyframes waterfallShimmer {
+  from { opacity: 0.5; }
+  to   { opacity: 0.85; }
+}
+/* Rainbow arc */
+.rainbow-arc {
+  animation: rainbowFade 4s ease-in-out infinite alternate;
+}
+@keyframes rainbowFade {
+  from { opacity: 0.25; }
+  to   { opacity: 0.55; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   ADDITIONAL AMBIENT LIFE
+   ───────────────────────────────────────────────────────────── */
+
+/* Pet idle bob — gentle "breathing" rise/fall, runs always when not egg */
+.pet-bob {
+  animation: petBob 3.4s ease-in-out infinite alternate;
+}
+@keyframes petBob {
+  from { transform: translateX(-50%) translateY(0px); }
+  to   { transform: translateX(-50%) translateY(-2px); }
+}
+
+/* Pet trot — quick bouncy hop pattern while traveling between wander spots.
+   Toggled on by GrowthTree's wander loop (petTrotting state) and off after
+   the move completes. Makes the pet read as walking instead of gliding. */
+.pet-trot {
+  animation: petTrot 0.32s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+@keyframes petTrot {
+  0%   { transform: translateX(-50%) translateY(0px); }
+  35%  { transform: translateX(-50%) translateY(-5px); }
+  60%  { transform: translateX(-50%) translateY(-2px); }
+  100% { transform: translateX(-50%) translateY(0px); }
+}
+
+/* Meadow: second butterfly — opposite direction, higher arc */
+.butterfly-fly-b {
+  animation: butterflyFlyB 26s ease-in-out infinite;
+  animation-delay: 6s;
+}
+@keyframes butterflyFlyB {
+  0%   { transform: translateX(440px) translateY(70px); opacity: 0; }
+  5%   { opacity: 0.8; }
+  40%  { transform: translateX(280px) translateY(55px); opacity: 0.8; }
+  70%  { transform: translateX(120px) translateY(72px); opacity: 0.8; }
+  95%  { opacity: 0; }
+  100% { transform: translateX(-30px) translateY(60px); opacity: 0; }
+}
+
+/* Meadow: zipping bee low across grass */
+.bee-zip {
+  animation: beeZip 9s linear infinite;
+  animation-delay: 3s;
+}
+@keyframes beeZip {
+  0%   { transform: translate(-20px, 160px); opacity: 0; }
+  5%   { opacity: 0.9; }
+  25%  { transform: translate(100px, 155px); opacity: 0.9; }
+  50%  { transform: translate(200px, 162px); opacity: 0.9; }
+  75%  { transform: translate(290px, 157px); opacity: 0.9; }
+  95%  { opacity: 0.9; }
+  100% { transform: translate(400px, 160px); opacity: 0; }
+}
+
+/* Meadow: rabbit critter hops into view, pauses, hops out */
+.critter-hop {
+  animation: critterHop 18s ease-in-out infinite;
+  animation-delay: 4s;
+}
+@keyframes critterHop {
+  0%   { transform: translate(-20px, 182px); opacity: 0; }
+  5%   { opacity: 1; }
+  18%  { transform: translate(60px, 182px); }
+  20%  { transform: translate(65px, 176px); } /* hop up */
+  22%  { transform: translate(70px, 182px); }
+  36%  { transform: translate(130px, 182px); }
+  38%  { transform: translate(135px, 176px); }
+  40%  { transform: translate(140px, 182px); }
+  60%  { transform: translate(140px, 182px); } /* pause, eating */
+  78%  { transform: translate(220px, 182px); }
+  80%  { transform: translate(225px, 176px); }
+  82%  { transform: translate(230px, 182px); }
+  95%  { transform: translate(360px, 182px); opacity: 1; }
+  100% { transform: translate(400px, 182px); opacity: 0; }
+}
+
+/* Beach: second seagull higher, opposite direction */
+.seagull-fly-b {
+  animation: seagullFlyB 18s linear infinite;
+  animation-delay: 7s;
+}
+@keyframes seagullFlyB {
+  0%   { transform: translate(440px, 40px); opacity: 0; }
+  5%   { opacity: 0.65; }
+  50%  { transform: translate(180px, 32px); opacity: 0.65; }
+  95%  { opacity: 0.65; }
+  100% { transform: translate(-60px, 48px); opacity: 0; }
+}
+
+/* Beach: fish jumping out of water */
+.fish-jump {
+  animation: fishJump 11s ease-in-out infinite;
+  animation-delay: 4s;
+}
+@keyframes fishJump {
+  0%, 80%, 100% { transform: translate(200px, 120px); opacity: 0; }
+  82%  { transform: translate(200px, 118px) rotate(10deg); opacity: 0.9; }
+  85%  { transform: translate(208px, 108px) rotate(30deg); opacity: 0.9; }
+  88%  { transform: translate(216px, 108px) rotate(60deg); opacity: 0.9; }
+  92%  { transform: translate(224px, 122px) rotate(90deg); opacity: 0.6; }
+  95%  { transform: translate(226px, 128px) rotate(90deg); opacity: 0; }
+}
+
+/* Beach: crab scuttling along sand */
+.crab-scuttle {
+  animation: crabScuttle 17s linear infinite;
+  animation-delay: 2s;
+}
+@keyframes crabScuttle {
+  0%   { transform: translate(-20px, 178px); opacity: 0; }
+  5%   { opacity: 1; }
+  50%  { transform: translate(180px, 180px); opacity: 1; }
+  95%  { transform: translate(360px, 178px); opacity: 1; }
+  100% { transform: translate(400px, 178px); opacity: 0; }
+}
+
+/* Forest: falling leaves */
+.leaf-fall-a { animation: leafFall 9s ease-in infinite; transform-origin: center; }
+.leaf-fall-b { animation: leafFall 12s ease-in infinite 3s; transform-origin: center; }
+.leaf-fall-c { animation: leafFall 10s ease-in infinite 6s; transform-origin: center; }
+@keyframes leafFall {
+  0%   { transform: translate(60px, 20px) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.9; }
+  40%  { transform: translate(80px, 70px) rotate(140deg); opacity: 0.9; }
+  70%  { transform: translate(60px, 120px) rotate(280deg); opacity: 0.9; }
+  95%  { opacity: 0.9; }
+  100% { transform: translate(90px, 170px) rotate(400deg); opacity: 0; }
+}
+
+/* Forest: deer walking slowly across */
+.deer-walk {
+  animation: deerWalk 30s linear infinite;
+  animation-delay: 10s;
+}
+@keyframes deerWalk {
+  0%   { transform: translate(-20px, 168px); opacity: 0; }
+  4%   { opacity: 0.85; }
+  40%  { transform: translate(120px, 168px); opacity: 0.85; }
+  45%  { transform: translate(125px, 168px); } /* pause */
+  55%  { transform: translate(125px, 168px); }
+  92%  { transform: translate(340px, 168px); opacity: 0.85; }
+  100% { transform: translate(400px, 168px); opacity: 0; }
+}
+
+/* Forest: owl at night — blink + subtle head turn */
+.owl-blink {
+  animation: owlBlink 4s ease-in-out infinite;
+  transform-origin: 320px 85px;
+}
+@keyframes owlBlink {
+  0%, 92%, 100% { transform: rotate(0deg); }
+  50%           { transform: rotate(-10deg); }
+}
+.owl-eye {
+  animation: owlEyeBlink 5s ease-in-out infinite;
+}
+@keyframes owlEyeBlink {
+  0%, 48%, 52%, 100% { transform: scaleY(1); }
+  49%, 51%           { transform: scaleY(0.05); }
+}
+
+/* Mountains: second hawk */
+.hawk-soar-b {
+  animation: hawkSoarB 28s linear infinite;
+  animation-delay: 10s;
+}
+@keyframes hawkSoarB {
+  0%   { transform: translateX(440px) translateY(30px); opacity: 0; }
+  5%   { opacity: 0.7; }
+  50%  { transform: translateX(180px) translateY(22px); opacity: 0.7; }
+  95%  { opacity: 0.7; }
+  100% { transform: translateX(-80px) translateY(35px); opacity: 0; }
+}
+
+/* Mountains: goat idle tail swish */
+.goat-idle {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: goatIdle 4s ease-in-out infinite alternate;
+}
+@keyframes goatIdle {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-1px); }
+}
+
+/* Mountains: snow flurries at night */
+.snow-flurry-a, .snow-flurry-b, .snow-flurry-c {
+  animation: snowDrift 8s linear infinite;
+}
+.snow-flurry-a { animation-delay: 0s; }
+.snow-flurry-b { animation-delay: 2.6s; animation-duration: 10s; }
+.snow-flurry-c { animation-delay: 5.3s; animation-duration: 7s; }
+@keyframes snowDrift {
+  0%   { transform: translate(50px, -10px); opacity: 0; }
+  10%  { opacity: 0.8; }
+  90%  { opacity: 0.8; }
+  100% { transform: translate(120px, 210px); opacity: 0; }
+}
+
+/* City: window flicker (rare on/off) */
+.window-flicker {
+  animation: windowFlicker 6s steps(2) infinite;
+}
+@keyframes windowFlicker {
+  0%, 92%, 100% { opacity: 0.9; }
+  93%, 95% { opacity: 0.2; }
+  96%, 98% { opacity: 0.9; }
+}
+
+/* City: antenna blink */
+.antenna-blink {
+  animation: antennaBlink 1.5s ease-in-out infinite;
+}
+@keyframes antennaBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+/* City: neon sign pulse */
+.neon-sign {
+  animation: neonPulse 2.4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 3px #ec4899);
+}
+@keyframes neonPulse {
+  from { opacity: 0.7; }
+  to   { opacity: 1; }
+}
+
+/* City: drone drifting across sky */
+.drone-fly {
+  animation: droneFly 18s linear infinite;
+}
+@keyframes droneFly {
+  0%   { transform: translate(-30px, 55px); opacity: 0; }
+  5%   { opacity: 1; }
+  50%  { transform: translate(180px, 45px); opacity: 1; }
+  95%  { opacity: 1; }
+  100% { transform: translate(400px, 60px); opacity: 0; }
+}
+
+/* City: pigeon hop on rooftop */
+.pigeon-hop {
+  animation: pigeonHop 14s linear infinite;
+  animation-delay: 2s;
+}
+@keyframes pigeonHop {
+  0%   { transform: translate(-20px, 150px); opacity: 0; }
+  5%   { opacity: 1; }
+  20%  { transform: translate(80px, 150px); }
+  22%  { transform: translate(85px, 146px); }
+  24%  { transform: translate(90px, 150px); }
+  45%  { transform: translate(150px, 150px); }
+  47%  { transform: translate(155px, 146px); }
+  49%  { transform: translate(160px, 150px); }
+  70%  { transform: translate(240px, 150px); }
+  72%  { transform: translate(245px, 146px); }
+  74%  { transform: translate(250px, 150px); }
+  95%  { transform: translate(360px, 150px); opacity: 1; }
+  100% { transform: translate(400px, 150px); opacity: 0; }
+}
+
+/* Tundra: aurora waves */
+.aurora-wave {
+  animation: auroraShift 9s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+.aurora-wave-b {
+  animation: auroraShift 12s ease-in-out infinite alternate;
+  animation-delay: 1.5s;
+  transform-origin: center;
+}
+@keyframes auroraShift {
+  from { transform: translateX(-10px) scaleY(1); opacity: 0.7; }
+  to   { transform: translateX(12px) scaleY(1.1); opacity: 1; }
+}
+
+/* Tundra: falling snow (3 variants) */
+.snow-fall-0 { animation: snowFall 9s linear infinite; }
+.snow-fall-1 { animation: snowFall 13s linear infinite; }
+.snow-fall-2 { animation: snowFall 7s linear infinite; }
+@keyframes snowFall {
+  0%   { transform: translate(0, -5px); opacity: 0; }
+  10%  { opacity: 0.85; }
+  100% { transform: translate(15px, 210px); opacity: 0; }
+}
+
+/* Tundra: arctic fox trot */
+.fox-trot {
+  animation: foxTrot 24s linear infinite;
+  animation-delay: 6s;
+}
+@keyframes foxTrot {
+  0%   { transform: translate(-20px, 170px); opacity: 0; }
+  5%   { opacity: 0.95; }
+  35%  { transform: translate(120px, 170px); }
+  40%  { transform: translate(125px, 168px); } /* tiny hop */
+  45%  { transform: translate(130px, 170px); }
+  95%  { transform: translate(360px, 170px); opacity: 0.95; }
+  100% { transform: translate(400px, 170px); opacity: 0; }
+}
+
+/* Desert: heat shimmer */
+.heat-shimmer {
+  animation: heatShimmer 4.5s ease-in-out infinite alternate;
+}
+@keyframes heatShimmer {
+  from { transform: translateY(0) skewX(0deg); opacity: 0.3; }
+  to   { transform: translateY(-1px) skewX(0.5deg); opacity: 0.55; }
+}
+
+/* Desert: vulture circling high */
+.vulture-circle {
+  animation: vultureCircle 14s linear infinite;
+  transform-origin: center;
+}
+.vulture-circle-b {
+  animation: vultureCircle 18s linear infinite;
+  animation-delay: 3s;
+}
+@keyframes vultureCircle {
+  0%   { transform: translate(80px, 50px) rotate(0deg); }
+  25%  { transform: translate(220px, 40px) rotate(4deg); }
+  50%  { transform: translate(260px, 70px) rotate(0deg); }
+  75%  { transform: translate(160px, 80px) rotate(-4deg); }
+  100% { transform: translate(80px, 50px) rotate(0deg); }
+}
+
+/* Desert: tumbleweed rolling across */
+.tumbleweed-roll {
+  animation: tumbleweedRoll 11s linear infinite;
+  animation-delay: 1s;
+  transform-origin: center;
+}
+@keyframes tumbleweedRoll {
+  0%   { transform: translate(-15px, 184px) rotate(0deg); opacity: 0; }
+  5%   { opacity: 0.9; }
+  50%  { transform: translate(180px, 178px) rotate(720deg); opacity: 0.9; }
+  95%  { transform: translate(360px, 184px) rotate(1440deg); opacity: 0.9; }
+  100% { transform: translate(400px, 184px) rotate(1500deg); opacity: 0; }
+}
+
+/* Desert: coyote prowl at night */
+.coyote-prowl {
+  animation: coyoteProwl 28s linear infinite;
+  animation-delay: 5s;
+}
+@keyframes coyoteProwl {
+  0%   { transform: translate(-20px, 175px) scaleX(1); opacity: 0; }
+  5%   { opacity: 0.9; }
+  48%  { transform: translate(170px, 175px) scaleX(1); opacity: 0.9; }
+  52%  { transform: translate(170px, 175px) scaleX(-1); opacity: 0.9; }
+  95%  { transform: translate(-20px, 175px) scaleX(-1); opacity: 0.9; }
+  100% { transform: translate(-50px, 175px) scaleX(-1); opacity: 0; }
+}
+
+/* Crystal cave: crystal glows */
+.crystal-glow-a { animation: crystalGlow 3.2s ease-in-out infinite alternate; transform-origin: center bottom; }
+.crystal-glow-b { animation: crystalGlow 2.8s ease-in-out infinite alternate; transform-origin: center bottom; animation-delay: 0.5s; }
+.crystal-glow-c { animation: crystalGlow 3.8s ease-in-out infinite alternate; transform-origin: center bottom; animation-delay: 1.1s; }
+@keyframes crystalGlow {
+  from { filter: brightness(0.8) drop-shadow(0 0 2px currentColor); }
+  to   { filter: brightness(1.3) drop-shadow(0 0 6px currentColor); }
+}
+
+/* Crystal cave: water drips */
+.cave-drip-a { animation: caveDrip 3.5s ease-in infinite; }
+.cave-drip-b { animation: caveDrip 4.2s ease-in infinite 1s; }
+.cave-drip-c { animation: caveDrip 5s ease-in infinite 2.3s; }
+@keyframes caveDrip {
+  0%   { transform: translateY(0); opacity: 0; }
+  10%  { opacity: 0.8; }
+  90%  { opacity: 0.8; }
+  100% { transform: translateY(200px); opacity: 0; }
+}
+
+/* Crystal cave: floating glow motes */
+.mote-float-0 { animation: moteFloat 5s ease-in-out infinite alternate; }
+.mote-float-1 { animation: moteFloatB 6.5s ease-in-out infinite alternate; }
+.mote-float-2 { animation: moteFloatC 4.5s ease-in-out infinite alternate; }
+@keyframes moteFloat {
+  from { transform: translate(0, 0); opacity: 0.4; }
+  to   { transform: translate(-10px, -18px); opacity: 0.95; }
+}
+@keyframes moteFloatB {
+  from { transform: translate(0, 0); opacity: 0.4; }
+  to   { transform: translate(12px, -24px); opacity: 0.95; }
+}
+@keyframes moteFloatC {
+  from { transform: translate(0, 0); opacity: 0.4; }
+  to   { transform: translate(-7px, -14px); opacity: 0.95; }
+}
+
+/* Crystal cave: bat flitting */
+.bat-flit {
+  animation: batFlit 16s linear infinite;
+}
+@keyframes batFlit {
+  0%   { transform: translate(-20px, 30px); opacity: 0; }
+  5%   { opacity: 0.9; }
+  25%  { transform: translate(90px, 45px); }
+  50%  { transform: translate(200px, 25px); }
+  75%  { transform: translate(290px, 40px); }
+  95%  { opacity: 0.9; }
+  100% { transform: translate(400px, 30px); opacity: 0; }
+}
+.bat-wings {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: batWings 0.25s ease-in-out infinite alternate;
+}
+@keyframes batWings {
+  from { transform: scaleY(1); }
+  to   { transform: scaleY(0.4); }
+}
+
+/* Respect reduced motion: kill all ambient drifts, keep glow/pulse dim */
+@media (prefers-reduced-motion: reduce) {
+  .cloud-drift-a, .cloud-drift-b, .cloud-drift-c,
+  .wave-bob-a, .wave-bob-b,
+  .seagull-fly, .seagull-fly-b, .butterfly-fly, .butterfly-fly-b,
+  .bee-zip, .critter-hop, .fish-jump, .crab-scuttle,
+  .leaf-fall-a, .leaf-fall-b, .leaf-fall-c, .deer-walk, .owl-blink,
+  .hawk-soar, .hawk-soar-b, .snow-flurry-a, .snow-flurry-b, .snow-flurry-c,
+  .drone-fly, .pigeon-hop, .window-flicker,
+  .snow-fall-0, .snow-fall-1, .snow-fall-2, .fox-trot,
+  .heat-shimmer, .vulture-circle, .vulture-circle-b, .tumbleweed-roll, .coyote-prowl,
+  .cave-drip-a, .cave-drip-b, .cave-drip-c, .bat-flit,
+  .pet-bob {
+    animation: none !important;
+  }
+
+  /* Pet idle + gesture animations — purely decorative, suppress entirely */
+  .tree-dino-static,
+  .tree-dino-bounce,
+  .pet-flip-inner,
+  .pet-dizzy-inner,
+  .pet-fight-away-inner,
+  .pet-landed-squish,
+  .pet-egg-shake,
+  .pet-egg-wobble,
+  .pet-egg-crack,
+  .pet-egg-rock,
+  [class^="pet-tap-"],
+  .pet-trot,
+  .pet-step,
+  .pet-hover,
+  .pet-glow,
+  .pet-roam,
+  .egg-wiggle,
+  .flower-sway-a, .flower-sway-b, .flower-sway-c,
+  .grass-sway-a, .grass-sway-b,
+  .firefly-a, .firefly-b, .firefly-c, .firefly-d,
+  .lava-pulse, .lava-flicker,
+  .ember-a, .ember-b, .ember-c, .ember-d,
+  .island-float, .waterfall-shimmer, .rainbow-fade,
+  .bat-wings, .smoke-puff,
+  .dizzy-star-orbit,
+  /* Speech bubbles + evolution flashes — informational, but the user's OS asked for stillness */
+  .pet-bubble,
+  .pet-bubble-emoji,
+  .evo-flash,
+  .evo-sparkle,
+  .evo-pop,
+  .evo-banner,
+  .evo-toast,
+  /* Confetti, timer pulses, ring pulse, view transitions */
+  .confetti,
+  .timer-ring-pulse,
+  .timer-done-pulse,
+  .ring-pulse,
+  .view-enter,
+  .check-pop,
+  .celebration-burst,
+  .tree-grow,
+  .sway-leaves,
+  .flyby {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Don't animate scroll either */
+  html { scroll-behavior: auto !important; }
+}
+
+/* Command palette pop-in */
+.cmd-in {
+  animation: cmdIn 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes cmdIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Toast slide-up + fade-in */
+.toast-in {
+  animation: toastIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Keyboard focus visibility — a11y baseline.
+   Using :focus-visible so mouse users don't see the ring on click,
+   only keyboard users (Tab) do. */
+:focus { outline: none; }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid rgb(var(--accent-rgb, 212 168 83));
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   STARTER BIOME — atmospheric polish layer
+   Mesh-gradient drift, biome-tinted particles, evolution bursts.
+   References: Auroral, Aceternity Aurora, simeydotme/pokemon-cards-css,
+   CSS-Tricks blob morphing, grainy-gradients via feTurbulence.
+   All animation is gated by prefers-reduced-motion below.
+   ───────────────────────────────────────────────────────────── */
+
+/* Slow ambient drift on the mesh-gradient layer that sits behind the
+   sky. Three radial gradients in biome accent colors translate over 60s
+   to give the scene an atmospheric "breath". */
+@keyframes mesh-drift-a {
+  0%   { transform: translate3d(0%, 0%, 0); }
+  50%  { transform: translate3d(6%, -4%, 0); }
+  100% { transform: translate3d(0%, 0%, 0); }
+}
+@keyframes mesh-drift-b {
+  0%   { transform: translate3d(0%, 0%, 0); }
+  50%  { transform: translate3d(-5%, 5%, 0); }
+  100% { transform: translate3d(0%, 0%, 0); }
+}
+@keyframes mesh-drift-c {
+  0%   { transform: translate3d(0%, 0%, 0); }
+  50%  { transform: translate3d(4%, 3%, 0); }
+  100% { transform: translate3d(0%, 0%, 0); }
+}
+.mesh-blob-a { animation: mesh-drift-a 64s ease-in-out infinite; transform-origin: center; }
+.mesh-blob-b { animation: mesh-drift-b 78s ease-in-out infinite; transform-origin: center; }
+.mesh-blob-c { animation: mesh-drift-c 92s ease-in-out infinite; transform-origin: center; }
+
+/* ── Ambient particles ──────────────────────────────────────── */
+
+/* Fire biome — embers rise + drift sideways, fading at the top */
+@keyframes ember-float {
+  0%   { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+  18%  { opacity: 1; }
+  100% { transform: translate3d(var(--ember-dx, 6px), -120px, 0) scale(0.4); opacity: 0; }
+}
+.biome-ember { animation: ember-float var(--ember-dur, 5s) linear infinite; animation-delay: var(--ember-delay, 0s); transform-origin: center; }
+
+/* Water biome — bubbles rise, wobble, fade out at top */
+@keyframes bubble-rise {
+  0%   { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+  18%  { opacity: 0.85; }
+  100% { transform: translate3d(var(--bubble-dx, -4px), -140px, 0) scale(1.1); opacity: 0; }
+}
+.biome-bubble { animation: bubble-rise var(--bubble-dur, 7s) ease-out infinite; animation-delay: var(--bubble-delay, 0s); transform-origin: center; }
+
+/* Grass biome — pollen specks drift slowly, gentle horizontal sway */
+@keyframes pollen-drift {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.8; }
+  100% { transform: translate3d(var(--pollen-dx, 14px), -80px, 0) rotate(120deg); opacity: 0; }
+}
+.biome-pollen { animation: pollen-drift var(--pollen-dur, 11s) ease-in-out infinite; animation-delay: var(--pollen-delay, 0s); transform-origin: center; }
+
+/* Dragon-ground (Gible) biome — dust motes sweep horizontally */
+@keyframes dust-streak {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  15%  { opacity: 0.7; }
+  100% { transform: translate3d(var(--dust-dx, 200px), var(--dust-dy, -10px), 0); opacity: 0; }
+}
+.biome-dust { animation: dust-streak var(--dust-dur, 6s) linear infinite; animation-delay: var(--dust-delay, 0s); transform-origin: center; }
+
+/* Legendary biome (Rayquaza) — aurora shimmer + star twinkle */
+@keyframes aurora-shimmer {
+  0%   { opacity: 0.35; transform: translate3d(0, 0, 0); }
+  50%  { opacity: 0.7;  transform: translate3d(-8px, 4px, 0); }
+  100% { opacity: 0.35; transform: translate3d(0, 0, 0); }
+}
+.biome-aurora { animation: aurora-shimmer 12s ease-in-out infinite; animation-delay: var(--aurora-delay, 0s); transform-origin: center; }
+
+@keyframes star-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.3); }
+}
+.biome-starpulse { animation: star-pulse var(--star-dur, 4s) ease-in-out infinite; animation-delay: var(--star-delay, 0s); transform-origin: center; }
+
+/* ── Evolution bursts ───────────────────────────────────────── */
+/* Each burst is a one-shot overlay that fires when the pet evolves.
+   Lives ~1.2-1.6s, then is unmounted by the parent. */
+
+@keyframes burst-volcanic {
+  0%   { opacity: 0; transform: scale(0.4); }
+  25%  { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+.burst-volcanic { animation: burst-volcanic 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; transform-origin: center; }
+
+@keyframes burst-wave {
+  0%   { opacity: 0; transform: translateX(-110%) scaleY(0.8); }
+  25%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(110%) scaleY(1); }
+}
+.burst-wave { animation: burst-wave 1s cubic-bezier(0.4, 0, 0.2, 1) forwards; transform-origin: center; }
+
+@keyframes burst-bloom {
+  0%   { opacity: 0; transform: scale(0.3) rotate(-12deg); }
+  35%  { opacity: 1; transform: scale(1.05) rotate(6deg); }
+  100% { opacity: 0; transform: scale(1.4) rotate(20deg); }
+}
+.burst-bloom { animation: burst-bloom 1.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; transform-origin: center; }
+
+@keyframes burst-sandstorm {
+  0%   { opacity: 0; transform: translate3d(-40%, 10%, 0) skewX(-12deg); }
+  30%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translate3d(60%, -10%, 0) skewX(-12deg); }
+}
+.burst-sandstorm { animation: burst-sandstorm 1s linear forwards; }
+
+@keyframes burst-aurora {
+  0%   { opacity: 0; filter: blur(0px); }
+  20%  { opacity: 1; filter: blur(6px); }
+  60%  { opacity: 0.9; filter: blur(2px); }
+  100% { opacity: 0; filter: blur(0px); }
+}
+.burst-aurora { animation: burst-aurora 1.6s ease-in-out forwards; }
+
+/* Reduced-motion guard — kills every ambient animation in this layer
+   and replaces evolution bursts with a static fade. The evolution toast
+   in GrowthTree.jsx still fires; only the visual flourish is muted. */
+@media (prefers-reduced-motion: reduce) {
+  .mesh-blob-a, .mesh-blob-b, .mesh-blob-c,
+  .biome-ember, .biome-bubble, .biome-pollen, .biome-dust,
+  .biome-aurora, .biome-starpulse {
+    animation: none !important;
+  }
+  .burst-volcanic, .burst-wave, .burst-bloom, .burst-sandstorm, .burst-aurora {
+    animation: burst-aurora 0.6s ease-out forwards !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   APP BACKGROUND — biome-aware atmospheric canvas (z:-1)
+   Three-layer parallax: base mesh + aurora drift + silhouette horizon.
+   Owned by src/components/AppBackground.jsx — see that file for the
+   data contract (--bg-from, --bg-mid, --bg-to, --bg-accent, --bg-rim).
+   References: Stripe/Vercel hero mesh, Alto's Adventure parallax,
+   Sky: Children of the Light dawn/dusk lighting, Raycast glass surfaces.
+   ───────────────────────────────────────────────────────────── */
+
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: #0a0a18;
+  /* Smooth cross-fade when the active starter (and therefore the biome
+     palette / silhouette) swaps. Custom-property transitions cascade
+     into the blob gradients automatically. */
+  transition: background-color 1200ms ease;
+}
+html.app-light .app-bg,
+.app-light .app-bg {
+  background-color: #f5f3ee;
+}
+
+/* ─── L0 base mesh: three large blurred radial blobs ─── */
+.app-bg__base {
+  position: absolute;
+  inset: 0;
+}
+.app-bg__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+  transition: background 1200ms ease;
+}
+.app-bg__blob--from {
+  top: -12%;
+  left: -10%;
+  width: 75vw;
+  height: 75vw;
+  max-width: 980px;
+  max-height: 980px;
+  background: radial-gradient(circle at 50% 50%, var(--bg-from), transparent 70%);
+  opacity: 0.95;
+  animation: appBgDriftA 64s ease-in-out infinite;
+}
+.app-bg__blob--mid {
+  top: 25%;
+  right: -18%;
+  width: 85vw;
+  height: 85vw;
+  max-width: 1100px;
+  max-height: 1100px;
+  background: radial-gradient(circle at 50% 50%, var(--bg-mid), transparent 70%);
+  opacity: 0.78;
+  animation: appBgDriftB 78s ease-in-out infinite;
+}
+.app-bg__blob--to {
+  bottom: -25%;
+  left: 15%;
+  width: 95vw;
+  height: 95vw;
+  max-width: 1200px;
+  max-height: 1200px;
+  background: radial-gradient(circle at 50% 50%, var(--bg-to), transparent 70%);
+  opacity: 0.62;
+  animation: appBgDriftC 92s ease-in-out infinite;
+}
+html.app-light .app-bg__blob,
+.app-light .app-bg__blob {
+  opacity: 0.5;
+  filter: blur(60px);
+}
+
+/* ─── L1 aurora drift: 2 slow conic gradients tinted with biome accent ─── */
+.app-bg__aurora {
+  position: absolute;
+  inset: -25%;
+  mix-blend-mode: screen;
+  opacity: 0.22;
+}
+html.app-light .app-bg__aurora,
+.app-light .app-bg__aurora {
+  mix-blend-mode: multiply;
+  opacity: 0.18;
+}
+.app-bg__aurora-layer {
+  position: absolute;
+  inset: 0;
+  background:
+    conic-gradient(
+      from 0deg at 50% 55%,
+      transparent 0deg,
+      var(--bg-accent) 60deg,
+      transparent 140deg,
+      var(--bg-rim) 240deg,
+      transparent 320deg
+    );
+  filter: blur(60px);
+  will-change: transform;
+  transition: background 1200ms ease;
+}
+.app-bg__aurora-layer--a {
+  animation: appBgAurora 90s linear infinite;
+}
+.app-bg__aurora-layer--b {
+  animation: appBgAurora 120s linear infinite reverse;
+  opacity: 0.6;
+  transform: scale(1.15) rotate(45deg);
+}
+
+/* ─── L2 silhouette horizon: biome-shaped bottom mask ─── */
+.app-bg__silhouette {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40vh;
+  opacity: 0.09;
+  pointer-events: none;
+  will-change: transform;
+  animation: appBgSilhouettePan 140s ease-in-out infinite;
+}
+html.app-light .app-bg__silhouette,
+.app-light .app-bg__silhouette {
+  opacity: 0.07;
+}
+.app-bg__silhouette-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: var(--bg-rim);
+  transition: fill 1200ms ease;
+}
+html.app-light .app-bg__silhouette-svg,
+.app-light .app-bg__silhouette-svg {
+  fill: #2a2618;
+}
+
+/* ─── Time-of-day tint overlay on the base ─── */
+.app-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background 2s ease;
+}
+.app-bg[data-tod="dawn"]::after {
+  background: linear-gradient(to bottom, rgba(255, 190, 170, 0.10), transparent 55%);
+}
+.app-bg[data-tod="day"]::after {
+  background: transparent;
+}
+.app-bg[data-tod="dusk"]::after {
+  background: linear-gradient(to bottom, rgba(255, 150, 90, 0.14), transparent 65%);
+}
+.app-bg[data-tod="night"]::after {
+  background: linear-gradient(to bottom, rgba(8, 10, 38, 0.22), transparent 50%);
+}
+
+/* ─── Keyframes — large, slow, sub-perceptual motion ─── */
+@keyframes appBgDriftA {
+  0%, 100% { transform: translate3d(0%, 0%, 0) scale(1); }
+  50%      { transform: translate3d(6%, -4%, 0) scale(1.05); }
+}
+@keyframes appBgDriftB {
+  0%, 100% { transform: translate3d(0%, 0%, 0) scale(1); }
+  50%      { transform: translate3d(-5%, 5%, 0) scale(1.1); }
+}
+@keyframes appBgDriftC {
+  0%, 100% { transform: translate3d(0%, 0%, 0) scale(1); }
+  50%      { transform: translate3d(4%, 3%, 0) scale(0.95); }
+}
+@keyframes appBgAurora {
+  from { transform: rotate(0deg) scale(1.15); }
+  to   { transform: rotate(360deg) scale(1.15); }
+}
+@keyframes appBgSilhouettePan {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(-2.5%); }
+}
+
+/* Reduced-motion gate — freezes the canvas while preserving its composition.
+   Static rendering still reads as designed (it's not just "off"); we only
+   suppress the slow drift loops. */
+@media (prefers-reduced-motion: reduce) {
+  .app-bg__blob,
+  .app-bg__aurora-layer,
+  .app-bg__silhouette {
+    animation: none !important;
+  }
+}
+
+/* ─── Bottom-nav accent hairline ─── */
+/* Faint accent-tinted line above the bottom-nav that visually ties the
+   nav into the biome ambient — Linear/Raycast pattern. Pure CSS, lives
+   in the nav's existing `border-t` zone. */
+nav[aria-label="Primary"]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--accent-rgb) / 0.45),
+    transparent
+  );
+  pointer-events: none;
+}

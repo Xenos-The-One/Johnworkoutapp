@@ -1,0 +1,40 @@
+{
+  "name": "CPPS Recovery Tracker",
+  "short_name": "CPPS",
+  "description": "Daily habit + symptom tracker for CPPS recovery protocol. Offline-first, local-only.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a18",
+  "theme_color": "#0a0a18",
+  "categories": ["health", "fitness", "lifestyle", "productivity"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today",
+      "short_name": "Today",
+      "description": "Daily checklist",
+      "url": "/?tab=today"
+    },
+    {
+      "name": "Log symptoms",
+      "short_name": "Log",
+      "description": "Open symptom journal",
+      "url": "/?tab=log"
+    },
+    {
+      "name": "Progress",
+      "short_name": "Progress",
+      "description": "Trends and streak",
+      "url": "/?tab=progress"
+    }
+  ]
+}
